@@ -6,14 +6,19 @@ import ReactDOM from "react-dom/client";
 import { routeTree } from "./routeTree.gen";
 
 import "./styles.css";
+import { qraft } from "@/libs/qraft";
+import { queryClient } from "@/libs/query-client";
 import theme from "@/libs/theme";
 import { MantineProvider } from "@mantine/core";
+import { QueryClientProvider } from "@tanstack/react-query";
 import reportWebVitals from "./reportWebVitals";
 
 // Create a new router instance
 const router = createRouter({
 	routeTree,
-	context: {},
+	context: {
+		qraft,
+	},
 	defaultPreload: "intent",
 	scrollRestoration: true,
 	defaultStructuralSharing: true,
@@ -33,9 +38,11 @@ if (rootElement && !rootElement.innerHTML) {
 	const root = ReactDOM.createRoot(rootElement);
 	root.render(
 		<StrictMode>
-			<MantineProvider theme={theme}>
-				<RouterProvider router={router} />
-			</MantineProvider>
+			<QueryClientProvider client={queryClient}>
+				<MantineProvider theme={theme}>
+					<RouterProvider router={router} />
+				</MantineProvider>
+			</QueryClientProvider>
 		</StrictMode>,
 	);
 }

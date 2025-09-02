@@ -1,14 +1,18 @@
+import type { Services } from "@/api/services";
 import { TanstackDevtools } from "@tanstack/react-devtools";
-import { Outlet, createRootRoute } from "@tanstack/react-router";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<{
+	qraft: Services;
+}>()({
 	component: () => (
 		<>
 			<Outlet />
 			<TanstackDevtools
 				config={{
-					position: "bottom-left",
+					position: "bottom-right",
 				}}
 				plugins={[
 					{
@@ -17,6 +21,7 @@ export const Route = createRootRoute({
 					},
 				]}
 			/>
+			<ReactQueryDevtools initialIsOpen={false} />
 		</>
 	),
 });
