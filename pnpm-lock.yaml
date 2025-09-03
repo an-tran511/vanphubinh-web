@@ -35,9 +35,15 @@ dependencies:
   '@tanstack/react-router-devtools':
     specifier: ^1.131.5
     version: 1.131.31(@tanstack/react-router@1.131.31)(@tanstack/router-core@1.131.30)(csstype@3.1.3)(react-dom@19.1.1)(react@19.1.1)(solid-js@1.9.9)(tiny-invariant@1.3.3)
+  '@tanstack/react-table':
+    specifier: ^8.21.3
+    version: 8.21.3(react-dom@19.1.1)(react@19.1.1)
   '@tanstack/router-plugin':
     specifier: ^1.121.2
     version: 1.131.31(@tanstack/react-router@1.131.31)(vite@6.3.5)
+  clsx:
+    specifier: ^2.1.1
+    version: 2.1.1
   iconoir-react:
     specifier: ^7.11.0
     version: 7.11.0(react@19.1.1)
@@ -50,11 +56,17 @@ dependencies:
   tailwindcss:
     specifier: ^4.1.12
     version: 4.1.12
+  valibot:
+    specifier: ^1.1.0
+    version: 1.1.0(typescript@5.9.2)
 
 devDependencies:
   '@biomejs/biome':
     specifier: 1.9.4
     version: 1.9.4
+  '@openapi-qraft/tanstack-query-react-types':
+    specifier: ^2.12.0
+    version: 2.12.0(@tanstack/react-query@5.85.9)(react@19.1.1)
   '@testing-library/dom':
     specifier: ^10.4.0
     version: 10.4.1
@@ -872,7 +884,6 @@ packages:
     dependencies:
       '@tanstack/react-query': 5.85.9(react@19.1.1)
       react: 19.1.1
-    dev: false
 
   /@rolldown/pluginutils@1.0.0-beta.27:
     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
@@ -1278,7 +1289,6 @@ packages:
 
   /@tanstack/query-core@5.85.9:
     resolution: {integrity: sha512-5fxb9vwyftYE6KFLhhhDyLr8NO75+Wpu7pmTo+TkwKmMX2oxZDoLwcqGP8ItKSpUMwk3urWgQDZfyWr5Jm9LsQ==}
-    dev: false
 
   /@tanstack/query-devtools@5.84.0:
     resolution: {integrity: sha512-fbF3n+z1rqhvd9EoGp5knHkv3p5B2Zml1yNRjh7sNXklngYI5RVIWUrUjZ1RIcEoscarUb0+bOvIs5x9dwzOXQ==}
@@ -1323,7 +1333,6 @@ packages:
     dependencies:
       '@tanstack/query-core': 5.85.9
       react: 19.1.1
-    dev: false
 
   /@tanstack/react-router-devtools@1.131.31(@tanstack/react-router@1.131.31)(@tanstack/router-core@1.131.30)(csstype@3.1.3)(react-dom@19.1.1)(react@19.1.1)(solid-js@1.9.9)(tiny-invariant@1.3.3):
     resolution: {integrity: sha512-M6zWv5d3BAleBFBgqqHGsGOzfaAVCRcLGaWxDdCFEF9RnJU7WvdUiIrAoFwS1Byg6MTd2IW/9LnjOxrR9xlCWQ==}
@@ -1371,6 +1380,18 @@ packages:
       react: 19.1.1
       react-dom: 19.1.1(react@19.1.1)
       use-sync-external-store: 1.5.0(react@19.1.1)
+    dev: false
+
+  /@tanstack/react-table@8.21.3(react-dom@19.1.1)(react@19.1.1):
+    resolution: {integrity: sha512-5nNMTSETP4ykGegmVkhjcS8tTLW6Vl4axfEGQN3v0zdHYbK4UfoqfPChclTrJ4EoK9QynqAu9oUf8VEmrpZ5Ww==}
+    engines: {node: '>=12'}
+    peerDependencies:
+      react: '>=16.8'
+      react-dom: '>=16.8'
+    dependencies:
+      '@tanstack/table-core': 8.21.3
+      react: 19.1.1
+      react-dom: 19.1.1(react@19.1.1)
     dev: false
 
   /@tanstack/router-core@1.131.30:
@@ -1479,6 +1500,11 @@ packages:
 
   /@tanstack/store@0.7.4:
     resolution: {integrity: sha512-F1XqZQici1Aq6WigEfcxJSml92nW+85Om8ElBMokPNg5glCYVOmPkZGIQeieYFxcPiKTfwo0MTOQpUyJtwncrg==}
+    dev: false
+
+  /@tanstack/table-core@8.21.3:
+    resolution: {integrity: sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg==}
+    engines: {node: '>=12'}
     dev: false
 
   /@tanstack/virtual-file-routes@1.131.2:
@@ -2782,7 +2808,6 @@ packages:
     resolution: {integrity: sha512-CWBzXQrc/qOkhidw1OzBTQuYRbfyxDXJMVJ1XNwUHGROVmuaeiEm3OslpZ1RV96d7SKKjZKrSJu3+t/xlw3R9A==}
     engines: {node: '>=14.17'}
     hasBin: true
-    dev: true
 
   /undici-types@7.10.0:
     resolution: {integrity: sha512-t5Fy/nfn+14LuOc2KNYg75vZqClpAiqscVvMygNnlsHBFpSXdJaYtXMcdNLpl/Qvc3P2cB3s6lOV51nqsFq4ag==}
@@ -2884,6 +2909,17 @@ packages:
   /util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
     dev: true
+
+  /valibot@1.1.0(typescript@5.9.2):
+    resolution: {integrity: sha512-Nk8lX30Qhu+9txPYTwM0cFlWLdPFsFr6LblzqIySfbZph9+BFsAHsNvHOymEviUepeIW6KFHzpX8TKhbptBXXw==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+    dependencies:
+      typescript: 5.9.2
+    dev: false
 
   /vite-node@3.2.4(@types/node@24.3.0):
     resolution: {integrity: sha512-EbKSKh+bh1E1IFxeO0pg1n4dvoOTt0UDiXMd/qn++r98+jPO1xtJilvXldeuQ8giIB5IkpjCgMleHMNEsGH6pg==}

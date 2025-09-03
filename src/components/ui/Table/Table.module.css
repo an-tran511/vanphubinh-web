@@ -1,0 +1,46 @@
+.tr {
+	padding: 0;
+	height: 36.7px;
+}
+
+/* disable row-level hover effect */
+.tr:hover {
+	background-color: transparent;
+}
+
+.td {
+	padding: rem(0) rem(18px);
+}
+
+/* Only non-empty cells should react on hover */
+.td:not(:empty):not([data-hover="false"]):hover {
+	background-color: var(--mantine-color-gray-0);
+	cursor: pointer; /* optional */
+}
+
+/* Disabled hover explicitly */
+.td[data-hover="false"]:hover {
+	background-color: transparent;
+	cursor: default;
+}
+
+.th {
+	font-size: 12px;
+	padding: rem(0) rem(18px);
+	color: var(--mantine-color-gray-7);
+	font-weight: 600;
+}
+
+.header {
+	position: sticky;
+	top: 0;
+	transition: box-shadow 150ms ease;
+	background-color: white;
+
+	&::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+	}
+}

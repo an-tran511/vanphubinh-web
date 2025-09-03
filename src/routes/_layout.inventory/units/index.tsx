@@ -1,10 +1,22 @@
+import { ListUnits } from "@/features/units/components/ListUnits";
+import { ListUomsParamsSchema } from "@/features/units/validators";
 import { Button, Card, Text } from "@mantine/core";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, retainSearchParams } from "@tanstack/react-router";
 import { Plus } from "iconoir-react";
-
 
 export const Route = createFileRoute("/_layout/inventory/units/")({
 	component: RouteComponent,
+	validateSearch: ListUomsParamsSchema,
+	search: {
+		middlewares: [retainSearchParams(["page", "per_page", "search"])],
+	},
+	loaderDeps: ({ search }) => search,
+	loader: ({ context: { qraft }, deps }) =>
+		qraft.units.listUnits.ensureQueryData({
+			parameters: {
+				query: deps,
+			},
+		}),
 });
 
 function RouteComponent() {
@@ -23,7 +35,7 @@ function RouteComponent() {
 					Tạo
 				</Button>
 			</div>
-			Hello "/inventory/units/"!{" "}
+			<ListUnits />
 		</Card>
 	);
 }
