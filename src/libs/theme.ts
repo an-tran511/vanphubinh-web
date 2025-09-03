@@ -1,4 +1,5 @@
-import { createTheme } from "@mantine/core";
+import buttonClasses from "@/components/ui/Button/Button.module.css";
+import { Button, createTheme, rem } from "@mantine/core";
 
 const theme = createTheme({
 	colors: {
@@ -16,6 +17,30 @@ const theme = createTheme({
 		],
 	},
 	primaryColor: "deepBlue",
+	components: {
+		Button: Button.extend({
+			classNames: buttonClasses,
+			defaultProps: {
+				size: "sm",
+			},
+			vars: (_, props) => {
+				if (
+					props.size === "compact-sm" ||
+					props.size === "compact-xs" ||
+					props.size === "compact-md" ||
+					props.size === "compact-lg"
+				) {
+					return {
+						root: {
+							"--button-fz": rem(12),
+						},
+					};
+				}
+
+				return { root: {} };
+			},
+		}),
+	},
 });
 
 export default theme;

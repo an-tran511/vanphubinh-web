@@ -38,6 +38,9 @@ dependencies:
   '@tanstack/router-plugin':
     specifier: ^1.121.2
     version: 1.131.31(@tanstack/react-router@1.131.31)(vite@6.3.5)
+  iconoir-react:
+    specifier: ^7.11.0
+    version: 7.11.0(react@19.1.1)
   react:
     specifier: ^19.0.0
     version: 19.1.1
@@ -2032,6 +2035,14 @@ packages:
     transitivePeerDependencies:
       - supports-color
     dev: true
+
+  /iconoir-react@7.11.0(react@19.1.1):
+    resolution: {integrity: sha512-uvTKtnHYwbbTsmQ6HCcliYd50WK0GbjP497RwdISxKzfS01x4cK1Mn/F2mT/t2roSaJQ0I+KnHxMcyvmNMXWsQ==}
+    peerDependencies:
+      react: 18 || 19
+    dependencies:
+      react: 19.1.1
+    dev: false
 
   /iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
