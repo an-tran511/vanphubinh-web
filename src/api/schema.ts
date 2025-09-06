@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/product_categories/list_product_categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_product_categories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/units/create_unit": {
         parameters: {
             query?: never;
@@ -93,6 +109,48 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_product_categories: {
+        parameters: {
+            query?: {
+                page?: number | null;
+                perPage?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of product categories */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            /** Format: uuid */
+                            parentProductCategoryId?: string | null;
+                        }[];
+                        meta?: {
+                            /** Format: int64 */
+                            page: number;
+                            /** Format: int64 */
+                            perPage: number;
+                            /** Format: int64 */
+                            total: number;
+                            /** Format: int64 */
+                            totalPages: number;
+                        };
+                        success: boolean;
+                    };
+                };
+            };
+        };
+    };
     create_unit: {
         parameters: {
             query?: never;

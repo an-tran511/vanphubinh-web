@@ -1,7 +1,7 @@
 import type { components } from "@/api";
 import type { UseNavigateResult } from "@tanstack/react-router";
 
-type RoutePath = "/inventory/units";
+type RoutePath = "/inventory/units" | "/products/product_categories";
 
 export function generatePagination({
 	navigate,

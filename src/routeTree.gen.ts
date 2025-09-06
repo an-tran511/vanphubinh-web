@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LayoutProductsProduct_categoriesIndexRouteImport } from './routes/_layout.products/product_categories/index'
 import { Route as LayoutInventoryUnitsIndexRouteImport } from './routes/_layout.inventory/units/index'
 
 const LayoutRoute = LayoutRouteImport.update({
@@ -22,6 +23,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LayoutProductsProduct_categoriesIndexRoute =
+  LayoutProductsProduct_categoriesIndexRouteImport.update({
+    id: '/products/product_categories/',
+    path: '/products/product_categories/',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 const LayoutInventoryUnitsIndexRoute =
   LayoutInventoryUnitsIndexRouteImport.update({
     id: '/inventory/units/',
@@ -32,23 +39,31 @@ const LayoutInventoryUnitsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/inventory/units': typeof LayoutInventoryUnitsIndexRoute
+  '/products/product_categories': typeof LayoutProductsProduct_categoriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/inventory/units': typeof LayoutInventoryUnitsIndexRoute
+  '/products/product_categories': typeof LayoutProductsProduct_categoriesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_layout': typeof LayoutRouteWithChildren
   '/_layout/inventory/units/': typeof LayoutInventoryUnitsIndexRoute
+  '/_layout/products/product_categories/': typeof LayoutProductsProduct_categoriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/inventory/units'
+  fullPaths: '/' | '/inventory/units' | '/products/product_categories'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/inventory/units'
-  id: '__root__' | '/' | '/_layout' | '/_layout/inventory/units/'
+  to: '/' | '/inventory/units' | '/products/product_categories'
+  id:
+    | '__root__'
+    | '/'
+    | '/_layout'
+    | '/_layout/inventory/units/'
+    | '/_layout/products/product_categories/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -72,6 +87,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_layout/products/product_categories/': {
+      id: '/_layout/products/product_categories/'
+      path: '/products/product_categories'
+      fullPath: '/products/product_categories'
+      preLoaderRoute: typeof LayoutProductsProduct_categoriesIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/inventory/units/': {
       id: '/_layout/inventory/units/'
       path: '/inventory/units'
@@ -84,10 +106,13 @@ declare module '@tanstack/react-router' {
 
 interface LayoutRouteChildren {
   LayoutInventoryUnitsIndexRoute: typeof LayoutInventoryUnitsIndexRoute
+  LayoutProductsProduct_categoriesIndexRoute: typeof LayoutProductsProduct_categoriesIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutInventoryUnitsIndexRoute: LayoutInventoryUnitsIndexRoute,
+  LayoutProductsProduct_categoriesIndexRoute:
+    LayoutProductsProduct_categoriesIndexRoute,
 }
 
 const LayoutRouteWithChildren =

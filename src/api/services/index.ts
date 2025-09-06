@@ -3,11 +3,15 @@
  * Do not make direct changes to the file.
  */
 
+import type { ProductCategoriesService } from "./ProductCategoriesService";
+import { productCategoriesService } from "./ProductCategoriesService";
 import type { UnitsService } from "./UnitsService";
 import { unitsService } from "./UnitsService";
 export type Services = {
+    productCategories: ProductCategoriesService;
     units: UnitsService;
 };
 export const services = {
+    productCategories: productCategoriesService,
     units: unitsService
 } as const;
