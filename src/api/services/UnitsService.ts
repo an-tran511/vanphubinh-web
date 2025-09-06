@@ -4,9 +4,129 @@
  */
 
 import type { paths } from "../schema";
-import type { DeepReadonly, InvalidateQueryFilters, OperationError, OperationInfiniteData, PartialParameters, QueryFiltersByParameters, QueryFiltersByQueryKey, QueryFnOptionsByParameters, QueryFnOptionsByQueryKey, RequestFnResponse, ServiceOperationEnsureInfiniteQueryDataOptions, ServiceOperationEnsureQueryDataOptions, ServiceOperationFetchInfiniteQueryOptions, ServiceOperationFetchQueryOptions, ServiceOperationInfiniteQueryKey, ServiceOperationQueryKey, UseQueryOptionsForUseQueries, UseQueryOptionsForUseSuspenseQuery, WithOptional, QraftServiceOperationsToken } from "@openapi-qraft/tanstack-query-react-types";
-import type { CancelOptions, DefinedInitialDataInfiniteOptions, DefinedInitialDataOptions, DefinedUseInfiniteQueryResult, DefinedUseQueryResult, InfiniteQueryPageParamsOptions, InvalidateOptions, NoInfer, QueryState, RefetchOptions, ResetOptions, SetDataOptions, UndefinedInitialDataInfiniteOptions, UndefinedInitialDataOptions, Updater, UseInfiniteQueryResult, UseQueryResult, UseSuspenseInfiniteQueryOptions, UseSuspenseInfiniteQueryResult, UseSuspenseQueryOptions, UseSuspenseQueryResult } from "@tanstack/react-query";
+import type { DeepReadonly, InvalidateQueryFilters, MutationFiltersByMutationKey, MutationFiltersByParameters, MutationVariables, OperationError, OperationInfiniteData, PartialParameters, QueryFiltersByParameters, QueryFiltersByQueryKey, QueryFnOptionsByParameters, QueryFnOptionsByQueryKey, RequestFnResponse, ServiceOperationEnsureInfiniteQueryDataOptions, ServiceOperationEnsureQueryDataOptions, ServiceOperationFetchInfiniteQueryOptions, ServiceOperationFetchQueryOptions, ServiceOperationInfiniteQueryKey, ServiceOperationMutationFnOptions, ServiceOperationMutationKey, ServiceOperationQueryKey, ServiceOperationUseMutationOptions, UseQueryOptionsForUseQueries, UseQueryOptionsForUseSuspenseQuery, WithOptional, QraftServiceOperationsToken } from "@openapi-qraft/tanstack-query-react-types";
+import type { CancelOptions, DefinedInitialDataInfiniteOptions, DefinedInitialDataOptions, DefinedUseInfiniteQueryResult, DefinedUseQueryResult, InfiniteQueryPageParamsOptions, InvalidateOptions, Mutation, MutationCache, MutationState, NoInfer, QueryState, RefetchOptions, ResetOptions, SetDataOptions, UndefinedInitialDataInfiniteOptions, UndefinedInitialDataOptions, Updater, UseInfiniteQueryResult, UseMutationResult, UseQueryResult, UseSuspenseInfiniteQueryOptions, UseSuspenseInfiniteQueryResult, UseSuspenseQueryOptions, UseSuspenseQueryResult } from "@tanstack/react-query";
 export interface UnitsService {
+    createUnit: {
+        /**/
+        <TMeta extends Record<string, any>, TSignal extends AbortSignal = AbortSignal>(options: ServiceOperationMutationFnOptions<CreateUnitBody, CreateUnitParameters, TMeta, TSignal>, client?: (schema: CreateUnitSchema, options: ServiceOperationMutationFnOptions<CreateUnitBody, CreateUnitParameters, TMeta, TSignal>) => Promise<RequestFnResponse<CreateUnitData, CreateUnitError>>): Promise<RequestFnResponse<CreateUnitData, CreateUnitError>>;
+        /**/
+        getMutationKey(parameters: DeepReadonly<CreateUnitParameters> | void): ServiceOperationMutationKey<CreateUnitSchema, CreateUnitParameters>;
+        /**
+         * Enables performing asynchronous data mutation operations such as POST, PUT, PATCH, or DELETE requests.
+         * Handles loading state, optimistic updates, and error handling.
+         *
+         * @see {@link https://openapi-qraft.github.io/openapi-qraft/docs/hooks/useMutation|`useMutation(...)` documentation}
+         * @example Mutation with predefined parameters, e.g., for updating
+         * ```ts
+         * const { mutate, isPending } = qraft.unitsService.createUnit.useMutation({})
+         * mutate(body);
+         * ```
+         * @example Mutation without predefined parameters, e.g., for creating
+         * ```ts
+         * const { mutate, isPending } = qraft.unitsService.createUnit.useMutation()
+         * mutate({
+         *     body: bodyPayload
+         * });
+         * ```
+         */
+        useMutation<TVariables extends CreateUnitBody, TContext = unknown>(parameters: DeepReadonly<CreateUnitParameters>, options?: ServiceOperationUseMutationOptions<CreateUnitSchema, CreateUnitData, CreateUnitParameters, TVariables, OperationError<CreateUnitError>, TContext>): UseMutationResult<CreateUnitData, OperationError<CreateUnitError>, TVariables, TContext>;
+        /**
+         * Enables performing asynchronous data mutation operations such as POST, PUT, PATCH, or DELETE requests.
+         * Handles loading state, optimistic updates, and error handling.
+         *
+         * @see {@link https://openapi-qraft.github.io/openapi-qraft/docs/hooks/useMutation|`useMutation(...)` documentation}
+         * @example Mutation with predefined parameters, e.g., for updating
+         * ```ts
+         * const { mutate, isPending } = qraft.unitsService.createUnit.useMutation({})
+         * mutate(body);
+         * ```
+         * @example Mutation without predefined parameters, e.g., for creating
+         * ```ts
+         * const { mutate, isPending } = qraft.unitsService.createUnit.useMutation()
+         * mutate({
+         *     body: bodyPayload
+         * });
+         * ```
+         */
+        useMutation<TVariables extends MutationVariables<CreateUnitBody, CreateUnitParameters>, TContext = unknown>(parameters: void, options?: ServiceOperationUseMutationOptions<CreateUnitSchema, CreateUnitData, CreateUnitParameters, TVariables, OperationError<CreateUnitError>, TContext>): UseMutationResult<CreateUnitData, OperationError<CreateUnitError>, TVariables, TContext>;
+        /**
+         * Returns the count of currently in-progress mutations.
+         *
+         * @see {@link https://openapi-qraft.github.io/openapi-qraft/docs/hooks/useIsMutating|`useIsMutating(...)` documentation}
+         * @example Check how many mutations are currently in progress for the specified service method.
+         * ```ts
+         * const createUnitTotal = qraft.unitsService.createUnit.useIsMutating()
+         * ```
+         * @example Check how many mutations are currently in progress with the specified parameters.
+         * ```ts
+         * const createUnitTotal = qraft.unitsService.createUnit.useIsMutating({
+         *     parameters: {}
+         * })
+         * ```
+         */
+        useIsMutating<TContext = unknown>(filters?: MutationFiltersByParameters<CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext> | MutationFiltersByMutationKey<CreateUnitSchema, CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext>): number;
+        /**
+         * Provides access to the current state of a mutation, including its status, any resulting data, and associated errors.
+         *
+         * @see {@link https://openapi-qraft.github.io/openapi-qraft/docs/hooks/useMutationState|`useMutationState(...)` documentation}
+         * @example Get all variables of all running mutations.
+         * ```ts
+         * const createUnitPendingMutationVariables = qraft.unitsService.createUnit.useMutationState({
+         *     filters: {
+         *         status: "pending"
+         *     },
+         *     select: mutation => mutation.state.variables
+         * })
+         * ```
+         * @example Get all data for specific mutations via the `parameters`.
+         * ```ts
+         * const createUnitMutationData = qraft.unitsService.createUnit.useMutationState({
+         *     filters: {
+         *         parameters: {}
+         *     },
+         *     select: mutation => mutation.state.data
+         * })
+         * ```
+         */
+        useMutationState<TContext = unknown, TResult = MutationState<CreateUnitData, OperationError<CreateUnitError>, MutationVariables<CreateUnitBody, CreateUnitParameters>, TContext>>(options?: {
+            filters?: MutationFiltersByParameters<CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext> | MutationFiltersByMutationKey<CreateUnitSchema, CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext>;
+            select?: (mutation: Mutation<CreateUnitData, OperationError<CreateUnitError>, MutationVariables<CreateUnitBody, CreateUnitParameters>, TContext>) => TResult;
+        }): Array<TResult>;
+        /**/
+        isMutating<TContext>(filters?: MutationFiltersByParameters<CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext> | MutationFiltersByMutationKey<CreateUnitSchema, CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext>): number;
+        /**
+         * Returns a `MutationCache` object that provides access to mutation cache operations
+         * for the specific endpoint.
+         *
+         * @see {@link https://openapi-qraft.github.io/openapi-qraft/docs/query-client/getMutationCache|`getMutationCache(...)` documentation}
+         *
+         * @example Find a mutation with specific parameters
+         * ```ts
+         * const mutationCache = qraft.unitsService.createUnit.getMutationCache();
+         * const mutation = mutationCache.find({
+         *     parameters: {}
+         * });
+         * ```
+         *
+         * @example Find all mutations for the endpoint
+         * ```ts
+         * const mutationCache = qraft.unitsService.createUnit.getMutationCache();
+         * const mutations = mutationCache.findAll();
+         * ```
+         */
+        getMutationCache(): Omit<MutationCache, "find" | "findAll"> & {
+            find<TContext = unknown>(filters: MutationFiltersByParameters<CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext> | MutationFiltersByMutationKey<CreateUnitSchema, CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext>): Mutation<CreateUnitData, CreateUnitError, MutationVariables<CreateUnitBody, CreateUnitParameters>, TContext> | undefined;
+            findAll<TContext = unknown>(filters?: MutationFiltersByParameters<CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext> | MutationFiltersByMutationKey<CreateUnitSchema, CreateUnitBody, CreateUnitData, CreateUnitParameters, OperationError<CreateUnitError>, TContext>): Array<Mutation<CreateUnitData, CreateUnitError, MutationVariables<CreateUnitBody, CreateUnitParameters>, TContext>>;
+        };
+        schema: CreateUnitSchema;
+        types: {
+            parameters: CreateUnitParameters;
+            data: CreateUnitData;
+            error: CreateUnitError;
+            body: CreateUnitBody;
+        };
+    };
     listUnits: {
         /**/
         <TMeta extends Record<string, any>, TSignal extends AbortSignal = AbortSignal>(options: QueryFnOptionsByQueryKey<ListUnitsSchema, ListUnitsParameters, TMeta, TSignal> | (QueryFnOptionsByParameters<ListUnitsParameters, TMeta, TSignal> | void), client?: (schema: ListUnitsSchema, options: {
@@ -310,6 +430,16 @@ export interface UnitsService {
         };
     };
 }
+export const createUnit = {
+    schema: {
+        method: "post",
+        url: "/units/create_unit",
+        mediaType: ["application/json"]
+    }
+} as {
+    schema: CreateUnitSchema;
+    [QraftServiceOperationsToken]: UnitsService["createUnit"];
+};
 export const listUnits = {
     schema: {
         method: "get",
@@ -320,8 +450,24 @@ export const listUnits = {
     [QraftServiceOperationsToken]: UnitsService["listUnits"];
 };
 export const unitsService = {
+    createUnit,
     listUnits
 } as const;
+type CreateUnitSchema = {
+    method: "post";
+    url: "/units/create_unit";
+    mediaType: [
+        "application/json"
+    ];
+};
+type CreateUnitParameters = {
+    query?: never;
+    header?: never;
+    path?: never;
+};
+type CreateUnitData = paths["/units/create_unit"]["post"]["responses"]["201"]["content"]["application/json"];
+type CreateUnitError = paths["/units/create_unit"]["post"]["responses"]["400"]["content"]["application/json"] | paths["/units/create_unit"]["post"]["responses"]["500"]["content"]["application/json"];
+type CreateUnitBody = paths["/units/create_unit"]["post"]["requestBody"]["content"]["application/json"];
 type ListUnitsSchema = {
     method: "get";
     url: "/units/list_units";

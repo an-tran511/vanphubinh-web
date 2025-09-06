@@ -1,5 +1,6 @@
 import buttonClasses from "@/components/ui/Button/Button.module.css";
-import { Button, createTheme, rem } from "@mantine/core";
+import inputClasses from "@/components/ui/Input/Input.module.css";
+import { Button, TextInput, createTheme, rem } from "@mantine/core";
 
 const theme = createTheme({
 	colors: {
@@ -39,6 +40,9 @@ const theme = createTheme({
 
 				return { root: {} };
 			},
+		}),
+		TextInput: TextInput.extend({
+			classNames: inputClasses,
 		}),
 	},
 });

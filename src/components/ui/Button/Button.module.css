@@ -87,11 +87,11 @@
 		transition: transform 150ms ease, opacity 100ms ease;
 
 		@mixin where-light {
-			background-color: rgba(255, 255, 255, 0.15);
+			background-color: rgb(255, 255, 255, 0.15);
 		}
 
 		@mixin where-dark {
-			background-color: rgba(0, 0, 0, 0.15);
+			background-color: rgb(0, 0, 0, 0.15);
 		}
 	}
 

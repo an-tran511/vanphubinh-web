@@ -1,7 +1,10 @@
+import { CreateUnitForm } from "@/features/units/components/CreateUnitForm";
 import { ListUnits } from "@/features/units/components/ListUnits";
+import { createUnitModalStore } from "@/features/units/store";
 import { ListUomsParamsSchema } from "@/features/units/validators";
-import { Button, Card, Text } from "@mantine/core";
+import { Button, Card, Modal, Text } from "@mantine/core";
 import { createFileRoute, retainSearchParams } from "@tanstack/react-router";
+import { useSelector } from "@xstate/store/react";
 import { Plus } from "iconoir-react";
 
 export const Route = createFileRoute("/_layout/inventory/units/")({
@@ -20,6 +23,10 @@ export const Route = createFileRoute("/_layout/inventory/units/")({
 });
 
 function RouteComponent() {
+	const modalOpened = useSelector(
+		createUnitModalStore,
+		(state) => state.context.opened,
+	);
 	return (
 		<Card
 			withBorder
@@ -31,11 +38,27 @@ function RouteComponent() {
 				<Text size="sm" fw={600}>
 					Đơn vị tính
 				</Text>
-				<Button size="compact-sm" leftSection={<Plus fontSize={10} />}>
+				<Button
+					size="compact-sm"
+					leftSection={<Plus fontSize={10} />}
+					onClick={() => {
+						createUnitModalStore.trigger.open();
+					}}
+				>
 					Tạo
 				</Button>
 			</div>
 			<ListUnits />
+			<Modal
+				opened={modalOpened}
+				onClose={() => {
+					createUnitModalStore.trigger.close();
+				}}
+				title="Tạo đơn vị tính"
+				closeButtonProps={{ size: "sm" }}
+			>
+				<CreateUnitForm />
+			</Modal>
 		</Card>
 	);
 }
