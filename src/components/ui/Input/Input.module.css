@@ -1,166 +1,169 @@
 .wrapper {
-  position: relative;
-  margin-top: var(--input-margin-top, 0rem);
-  margin-bottom: var(--input-margin-bottom, 0rem);
+	position: relative;
+	margin-top: var(--input-margin-top, 0rem);
+	margin-bottom: var(--input-margin-bottom, 0rem);
 
-  --input-height-xs: 26px;
-  --input-height-sm: 32px;
-  --input-height-md: 38px;
-  --input-height-lg: 44px;
-  --input-height-xl: 50px;
+	--input-height-xs: 26px;
+	--input-height-sm: 32px;
+	--input-height-md: 38px;
+	--input-height-lg: 44px;
+	--input-height-xl: 50px;
 
-  --input-padding-y-xs: 5px;
-  --input-padding-y-sm: 6px;
-  --input-padding-y-md: 8px;
-  --input-padding-y-lg: 10px;
-  --input-padding-y-xl: 13px;
+	--input-padding-y-xs: 5px;
+	--input-padding-y-sm: 6px;
+	--input-padding-y-md: 8px;
+	--input-padding-y-lg: 10px;
+	--input-padding-y-xl: 13px;
 
-  --input-height: var(--input-height-sm);
-  --input-radius: var(--mantine-radius-default);
+	--input-height: var(--input-height-sm);
+	--input-radius: var(--mantine-radius-default);
 
-  --input-cursor: text;
-  --input-text-align: left;
-  --input-line-height: calc(var(--input-height) - rem(2px));
-  --input-padding: calc(var(--input-height) / 3);
-  --input-padding-inline-start: var(--input-padding);
-  --input-padding-inline-end: var(--input-padding);
-  --input-placeholder-color: var(--mantine-color-placeholder);
-  --input-color: var(--mantine-color-text);
+	--input-cursor: text;
+	--input-text-align: left;
+	--input-line-height: calc(var(--input-height) - rem(2px));
+	--input-padding: calc(var(--input-height) / 3);
+	--input-padding-inline-start: var(--input-padding);
+	--input-padding-inline-end: var(--input-padding);
+	--input-placeholder-color: var(--mantine-color-placeholder);
+	--input-color: var(--mantine-color-text);
 
-  --input-left-section-size: var(--input-left-section-width, calc(var(--input-height) - rem(2px)));
+	--input-left-section-size: var(
+		--input-left-section-width,
+		calc(var(--input-height) - rem(2px))
+	);
 
-  --input-right-section-size: var(
-    --input-right-section-width,
-    calc(var(--input-height) - rem(2px))
-  );
+	--input-right-section-size: var(
+		--input-right-section-width,
+		calc(var(--input-height) - rem(2px))
+	);
 
-  --input-size: var(--input-height);
+	--input-size: var(--input-height);
 
-  --section-y: 1px;
-  --left-section-start: 1px;
-  --left-section-border-radius: var(--input-radius) 0 0 var(--input-radius);
+	--section-y: 1px;
+	--left-section-start: 1px;
+	--left-section-border-radius: var(--input-radius) 0 0 var(--input-radius);
 
-  --right-section-end: 1px;
-  --right-section-border-radius: 0 var(--input-radius) var(--input-radius) 0;
+	--right-section-end: 1px;
+	--right-section-border-radius: 0 var(--input-radius) var(--input-radius) 0;
 
-  &[data-variant='unstyled'] {
-    --input-padding: 0;
-    --input-padding-y: 0;
-    --input-padding-inline-start: 0;
-    --input-padding-inline-end: 0;
-  }
+	&[data-variant="unstyled"] {
+		--input-padding: 0;
+		--input-padding-y: 0;
+		--input-padding-inline-start: 0;
+		--input-padding-inline-end: 0;
+	}
 
-  &[data-pointer] {
-    --input-cursor: pointer;
-  }
+	&[data-pointer] {
+		--input-cursor: pointer;
+	}
 
-  &[data-multiline] {
-    --input-padding-y-xs: 4.5px;
-    --input-padding-y-sm: 5.5px;
-    --input-padding-y-md: 7px;
-    --input-padding-y-lg: 9.5px;
-    --input-padding-y-xl: 13px;
+	&[data-multiline] {
+		--input-padding-y-xs: 4.5px;
+		--input-padding-y-sm: 5.5px;
+		--input-padding-y-md: 7px;
+		--input-padding-y-lg: 9.5px;
+		--input-padding-y-xl: 13px;
 
-    --input-size: auto;
-    --input-line-height: var(--mantine-line-height);
-    --input-padding-y: var(--input-padding-y-sm);
-  }
+		--input-size: auto;
+		--input-line-height: var(--mantine-line-height);
+		--input-padding-y: var(--input-padding-y-sm);
+	}
 
-  &[data-with-left-section] {
-    --input-padding-inline-start: var(--input-left-section-size);
-  }
+	&[data-with-left-section] {
+		--input-padding-inline-start: var(--input-left-section-size);
+	}
 
-  &[data-with-right-section] {
-    --input-padding-inline-end: var(--input-right-section-size);
-  }
+	&[data-with-right-section] {
+		--input-padding-inline-end: var(--input-right-section-size);
+	}
 
-  @mixin light {
-    --input-disabled-bg: var(--mantine-color-gray-1);
-    --input-disabled-color: var(--mantine-color-gray-6);
+	@mixin light {
+		--input-disabled-bg: var(--mantine-color-gray-1);
+		--input-disabled-color: var(--mantine-color-gray-6);
 
-    &[data-variant='default'] {
-      --input-bd: var(--mantine-color-gray-4);
-      --input-bg: var(--mantine-color-white);
-      --input-bd-focus: var(--mantine-primary-color-filled);
-    }
+		&[data-variant="default"] {
+			--input-bd: var(--mantine-color-gray-4);
+			--input-bg: var(--mantine-color-white);
+			--input-bd-focus: var(--mantine-primary-color-filled);
+		}
 
-    &[data-variant='underline'] {
-      outline: 0;
-      --input-height: var(--input-height-xs);
-    }
+		&[data-variant="underline"] {
+			outline: 0;
+			--input-height: var(--input-height-xs);
+		}
 
-    &[data-variant='filled'] {
-      --input-bd: transparent;
-      --input-bg: var(--mantine-color-gray-1);
-      --input-bd-focus: var(--mantine-primary-color-filled);
-    }
+		&[data-variant="filled"] {
+			--input-bd: transparent;
+			--input-bg: var(--mantine-color-gray-1);
+			--input-bd-focus: var(--mantine-primary-color-filled);
+		}
 
-    &[data-variant='unstyled'] {
-      --input-bd: transparent;
-      --input-bg: transparent;
-      --input-bd-focus: transparent;
-    }
-  }
+		&[data-variant="unstyled"] {
+			--input-bd: transparent;
+			--input-bg: transparent;
+			--input-bd-focus: transparent;
+		}
+	}
 
-  @mixin dark {
-    --input-disabled-bg: var(--mantine-color-dark-6);
-    --input-disabled-color: var(--mantine-color-dark-2);
+	@mixin dark {
+		--input-disabled-bg: var(--mantine-color-dark-6);
+		--input-disabled-color: var(--mantine-color-dark-2);
 
-    &[data-variant='default'] {
-      --input-bd: var(--mantine-color-dark-4);
-      --input-bg: var(--mantine-color-dark-6);
-      --input-bd-focus: var(--mantine-primary-color-filled);
-    }
+		&[data-variant="default"] {
+			--input-bd: var(--mantine-color-dark-4);
+			--input-bg: var(--mantine-color-dark-6);
+			--input-bd-focus: var(--mantine-primary-color-filled);
+		}
 
-    &[data-variant='filled'] {
-      --input-bd: transparent;
-      --input-bg: var(--mantine-color-dark-5);
-      --input-bd-focus: var(--mantine-primary-color-filled);
-    }
+		&[data-variant="filled"] {
+			--input-bd: transparent;
+			--input-bg: var(--mantine-color-dark-5);
+			--input-bd-focus: var(--mantine-primary-color-filled);
+		}
 
-    &[data-variant='unstyled'] {
-      --input-bd: transparent;
-      --input-bg: transparent;
-      --input-bd-focus: transparent;
-    }
-  }
+		&[data-variant="unstyled"] {
+			--input-bd: transparent;
+			--input-bg: transparent;
+			--input-bd-focus: transparent;
+		}
+	}
 
-  [data-mantine-color-scheme] &[data-error] {
-    &[data-variant='underline'] {
-      --input-bd: none;
-      --webkit-box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
-      box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
-    }
+	[data-mantine-color-scheme] &[data-error] {
+		&[data-variant="underline"] {
+			--input-bd: none;
+			--webkit-box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
+			box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
+		}
 
-    &[data-variant='unstyled'] {
-      --input-bd: none;
-    }
+		&[data-variant="unstyled"] {
+			--input-bd: none;
+		}
 
-    &:not([data-variant='unstyled']) {
-      &:not([data-variant='underline']) {
-        --input-bd: var(--mantine-color-error);
-      }
-    }
+		&:not([data-variant="unstyled"]) {
+			&:not([data-variant="underline"]) {
+				--input-bd: var(--mantine-color-error);
+			}
+		}
 
-    --input-color: var(--mantine-color-error);
-    --input-placeholder-color: var(--mantine-color-error);
-    --input-section-color: var(--mantine-color-error);
-  }
+		--input-color: var(--mantine-color-error);
+		--input-placeholder-color: var(--mantine-color-error);
+		--input-section-color: var(--mantine-color-error);
+	}
 
-  @mixin where-rtl {
-    --input-text-align: right;
-    --left-section-border-radius: 0 var(--input-radius) var(--input-radius) 0;
-    --right-section-border-radius: var(--input-radius) 0 0 var(--input-radius);
-  }
+	@mixin where-rtl {
+		--input-text-align: right;
+		--left-section-border-radius: 0 var(--input-radius) var(--input-radius) 0;
+		--right-section-border-radius: var(--input-radius) 0 0 var(--input-radius);
+	}
 
-  &:hover > div[data-position] > button,
-  &:focus-within > div[data-position] > button {
-    visibility: visible;
-  }
+	&:hover > div[data-position] > button,
+	&:focus-within > div[data-position] > button {
+		visibility: visible;
+	}
 
-  > div[data-position] > button {
-    visibility: hidden;
-  }
+	> div[data-position] > button {
+		visibility: hidden;
+	}
 }
 /* 
 .wrapper > div:first-child > div:first-child > span {
@@ -182,244 +185,253 @@
 } */
 
 .input {
-  -webkit-tap-highlight-color: transparent;
-  appearance: none;
-  resize: var(--input-resize, none);
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: border-color 100ms ease;
+	-webkit-tap-highlight-color: transparent;
+	appearance: none;
+	resize: var(--input-resize, none);
+	display: block;
+	width: 100%;
+	height: 100%;
+	transition: border-color 100ms ease;
 
-  text-align: var(--input-text-align);
-  color: var(--input-color);
-  border: rem(1px) solid var(--input-bd);
-  background-color: var(--input-bg);
-  font-family: var(--input-font-family, var(--mantine-font-family));
-  min-height: var(--input-height);
-  line-height: var(--input-line-height);
-  font-size: var(--input-fz, var(--input-fz, var(--mantine-font-size-sm)));
-  border-radius: var(--input-radius);
-  padding-inline-start: var(--input-padding-inline-start);
-  padding-inline-end: var(--input-padding-inline-end);
-  padding-top: var(--input-padding-y, 0rem);
-  padding-bottom: var(--input-padding-y, 0rem);
-  cursor: var(--input-cursor);
-  overflow: var(--input-overflow);
+	text-align: var(--input-text-align);
+	color: var(--input-color);
+	border: rem(1px) solid var(--input-bd);
+	background-color: var(--input-bg);
+	font-family: var(--input-font-family, var(--mantine-font-family));
+	min-height: var(--input-height);
+	line-height: var(--input-line-height);
+	font-size: var(--input-fz, var(--input-fz, var(--mantine-font-size-sm)));
+	border-radius: var(--input-radius);
+	padding-inline-start: var(--input-padding-inline-start);
+	padding-inline-end: var(--input-padding-inline-end);
+	padding-top: var(--input-padding-y, 0rem);
+	padding-bottom: var(--input-padding-y, 0rem);
+	cursor: var(--input-cursor);
+	overflow: var(--input-overflow);
 
-  /* Used as data attribute in Textarea component, does not have associated prop on the Input component */
-  &[data-no-overflow] {
-    --input-overflow: hidden;
-  }
+	/* Used as data attribute in Textarea component, does not have associated prop on the Input component */
+	&[data-no-overflow] {
+		--input-overflow: hidden;
+	}
 
-  /* Used as data attribute in JsonInput component, does not have associated prop on the Input component */
-  &[data-monospace] {
-    --input-font-family: var(--mantine-font-family-monospace);
-    --input-fz: calc(var(--input-fz, var(--mantine-font-size-sm)) - rem(2px));
-  }
+	/* Used as data attribute in JsonInput component, does not have associated prop on the Input component */
+	&[data-monospace] {
+		--input-font-family: var(--mantine-font-family-monospace);
+		--input-fz: calc(var(--input-fz, var(--mantine-font-size-sm)) - rem(2px));
+	}
 
-  &:focus,
-  &:focus-within {
-    outline: none;
-    --input-bd: var(--input-bd-focus);
+	&:focus,
+	&:focus-within {
+		outline: none;
+		--input-bd: var(--input-bd-focus);
 
-    [data-error] & {
-      --input-bd: var(--mantine-color-error);
+		[data-error] & {
+			--input-bd: var(--mantine-color-error);
 
-      &[data-variant='underline'] {
-        --input-bd: none;
-        --webkit-box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
-        box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
-      }
+			&[data-variant="underline"] {
+				--input-bd: none;
+				--webkit-box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
+				box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
+			}
 
-      &[data-variant='unstyled'] {
-        --input-bd: none;
-      }
-    }
-  }
+			&[data-variant="unstyled"] {
+				--input-bd: none;
+			}
+		}
+	}
 
-  &::placeholder {
-    color: var(--input-placeholder-color);
-    opacity: 1;
-  }
+	&::placeholder {
+		color: var(--input-placeholder-color);
+		opacity: 1;
+	}
 
-  &[data-variant='underline'] {
-    outline: 0;
-    border-radius: 0;
-    padding-left: 0;
-    padding-right: 0;
+	&[data-variant="underline"] {
+		outline: 0;
+		border-radius: 0;
+		padding-left: 0;
+		padding-right: 0;
 
-    @mixin light {
-      border-color: var(--mantine-color-gray-3);
-    }
+		@mixin light {
+			border-color: var(--mantine-color-gray-3);
+		}
 
-    @mixin dark {
-      border-color: var(--mantine-color-dark-3);
-    }
+		@mixin dark {
+			border-color: var(--mantine-color-dark-3);
+		}
 
-    &[data-expanded='true'] {
-      box-shadow: inset 0 -1px 0 0 var(--mantine-color-blue-7);
-    }
+		&[data-expanded="true"] {
+			box-shadow: inset 0 -1px 0 0 var(--mantine-color-blue-7);
+		}
 
-    &:focus,
-    &:focus-within,
-    &:hover {
-      box-shadow: inset 0 -1px 0 0 var(--mantine-color-blue-7);
+		&:focus,
+		&:focus-within,
+		&:hover {
+			box-shadow: inset 0 -1px 0 0 var(--mantine-color-blue-7);
 
-      &[data-error] {
-        box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
-      }
-    }
+			&[data-error] {
+				box-shadow: inset 0 -1px 0 0 var(--mantine-color-error);
+			}
+		}
 
-    @media (max-width: $mantine-breakpoint-md) {
-      box-shadow: inset 0 -1px 0 0 var(--mantine-color-blue-7);
-    }
-  }
+		@media (max-width: var(--mantine-breakpoint-md)) {
+			box-shadow: inset 0 -1px 0 0 var(--mantine-color-blue-7);
+		}
+	}
 
-  &::-webkit-inner-spin-button,
-  &::-webkit-outer-spin-button,
-  &::-webkit-search-decoration,
-  &::-webkit-search-cancel-button,
-  &::-webkit-search-results-button,
-  &::-webkit-search-results-decoration {
-    appearance: none;
-  }
+	&::-webkit-inner-spin-button,
+	&::-webkit-outer-spin-button,
+	&::-webkit-search-decoration,
+	&::-webkit-search-cancel-button,
+	&::-webkit-search-results-button,
+	&::-webkit-search-results-decoration {
+		appearance: none;
+	}
 
-  &[type='number'] {
-    -moz-appearance: textfield;
-  }
+	&[type="number"] {
+		-moz-appearance: textfield;
+	}
 
-  &:disabled,
-  &[data-disabled] {
-    cursor: not-allowed;
-    opacity: 0.6;
-    background-color: var(--input-disabled-bg);
-    color: var(--input-disabled-color);
-  }
+	&:disabled,
+	&[data-disabled] {
+		cursor: not-allowed;
+		opacity: 0.6;
+		background-color: var(--input-disabled-bg);
+		color: var(--input-disabled-color);
+	}
 
-  /* Required to be a separate selector to work in Firefox, can be merged with &:disabled once :has is supported */
-  &:has(input:disabled) {
-    cursor: not-allowed;
-    opacity: 0.6;
-    background-color: var(--input-disabled-bg);
-    color: var(--input-disabled-color);
-  }
+	/* Required to be a separate selector to work in Firefox, can be merged with &:disabled once :has is supported */
+	&:has(input:disabled) {
+		cursor: not-allowed;
+		opacity: 0.6;
+		background-color: var(--input-disabled-bg);
+		color: var(--input-disabled-color);
+	}
 }
 
 .section {
-  pointer-events: var(--section-pointer-events);
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: var(--section-start);
-  inset-inline-end: var(--section-end);
-  bottom: var(--section-y);
-  top: var(--section-y);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--section-size);
-  border-radius: var(--section-border-radius);
-  color: var(--input-section-color, var(--mantine-color-dimmed));
+	pointer-events: var(--section-pointer-events);
+	position: absolute;
+	z-index: 1;
+	inset-inline-start: var(--section-start);
+	inset-inline-end: var(--section-end);
+	bottom: var(--section-y);
+	top: var(--section-y);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--section-size);
+	border-radius: var(--section-border-radius);
+	color: var(--input-section-color, var(--mantine-color-dimmed));
 
-  &[data-position='right'] {
-    --section-pointer-events: var(--input-right-section-pointer-events);
-    --section-end: var(--right-section-end);
-    --section-size: var(--input-right-section-size);
-    --section-border-radius: var(--right-section-border-radius);
-  }
+	&[data-position="right"] {
+		--section-pointer-events: var(--input-right-section-pointer-events);
+		--section-end: var(--right-section-end);
+		--section-size: var(--input-right-section-size);
+		--section-border-radius: var(--right-section-border-radius);
+	}
 
-  &[data-position='left'] {
-    --section-pointer-events: var(--input-left-section-pointer-events);
-    --section-start: var(--left-section-start);
-    --section-size: var(--input-left-section-size);
-    --section-border-radius: var(--left-section-border-radius);
-  }
+	&[data-position="left"] {
+		--section-pointer-events: var(--input-left-section-pointer-events);
+		--section-start: var(--left-section-start);
+		--section-size: var(--input-left-section-size);
+		--section-border-radius: var(--left-section-border-radius);
+	}
 }
 
 /* ----- Input.Placeholder ----- */
 .placeholder {
-  color: var(--input-placeholder-color, var(--mantine-color-placeholder));
+	color: var(--input-placeholder-color, var(--mantine-color-placeholder));
 
-  [data-error] & {
-    --input-placeholder-color: var(--input-color, var(--mantine-color-placeholder));
-  }
+	[data-error] & {
+		--input-placeholder-color: var(
+			--input-color,
+			var(--mantine-color-placeholder)
+		);
+	}
 }
 
 /* ----- Input.Wrapper ----- */
 .root {
-  line-height: var(--mantine-line-height);
+	line-height: var(--mantine-line-height);
 }
 
 .label {
-  display: inline-block;
-  font-weight: 500;
-  word-break: break-word;
-  cursor: default;
-  -webkit-tap-highlight-color: transparent;
-  font-size: var(--input-label-size, rem(13px));
+	display: inline-block;
+	font-weight: 500;
+	overflow-wrap: break-word;
+	cursor: default;
+	-webkit-tap-highlight-color: transparent;
+	font-size: var(--input-label-size, rem(13px));
 }
 
 .required {
-  color: var(--input-asterisk-color, var(--mantine-color-error));
+	color: var(--input-asterisk-color, var(--mantine-color-error));
 }
 
 .error,
 .description {
-  word-wrap: break-word;
-  line-height: 1.2;
-  display: block;
-  margin: 0;
-  padding: 0;
+	word-wrap: break-word;
+	line-height: 1.2;
+	display: block;
+	margin: 0;
+	padding: 0;
 }
 
 .error {
-  color: var(--mantine-color-error);
-  font-size: var(--input-error-size, calc(var(--mantine-font-size-sm) - rem(2px)));
+	color: var(--mantine-color-error);
+	font-size: var(
+		--input-error-size,
+		calc(var(--mantine-font-size-sm) - rem(2px))
+	);
 }
 
 .description {
-  color: var(--mantine-color-dimmed);
-  font-size: var(--input-description-size, calc(var(--mantine-font-size-sm) - rem(2px)));
+	color: var(--mantine-color-dimmed);
+	font-size: var(
+		--input-description-size,
+		calc(var(--mantine-font-size-sm) - rem(2px))
+	);
 }
 
 .field {
-  background-color: transparent;
-  appearance: none;
-  flex: 1;
-  border: 0;
-  font-size: inherit;
-  color: inherit;
-  padding: 0;
+	background-color: transparent;
+	appearance: none;
+	flex: 1;
+	border: 0;
+	font-size: inherit;
+	color: inherit;
+	padding: 0;
 
-  &::placeholder {
-    color: var(--input-placeholder-color);
-    opacity: 1;
-  }
+	&::placeholder {
+		color: var(--input-placeholder-color);
+		opacity: 1;
+	}
 
-  &:where([data-type='hidden'], [data-type='auto']) {
-    height: 1px;
-    width: 1px;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    position: absolute;
-    opacity: 0;
-  }
+	&:where([data-type="hidden"], [data-type="auto"]) {
+		height: 1px;
+		width: 1px;
+		top: 0;
+		left: 0;
+		pointer-events: none;
+		position: absolute;
+		opacity: 0;
+	}
 
-  &:focus {
-    outline: none;
-  }
+	&:focus {
+		outline: none;
+	}
 
-  &:where([data-type='auto']:focus) {
-    visibility: visible;
-    opacity: 1;
-    position: static;
-  }
+	&:where([data-type="auto"]:focus) {
+		visibility: visible;
+		opacity: 1;
+		position: static;
+	}
 
-  &:where([data-pointer]:not([data-disabled], :disabled)) {
-    cursor: pointer;
-  }
+	&:where([data-pointer]:not([data-disabled], :disabled)) {
+		cursor: pointer;
+	}
 
-  &:where([data-disabled], :disabled) {
-    cursor: not-allowed;
-  }
+	&:where([data-disabled], :disabled) {
+		cursor: not-allowed;
+	}
 }
